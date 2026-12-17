@@ -4,24 +4,32 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>BASQUETWORD</title>
-<style>
-body{margin:0;background:#0a0e17;color:#e8eef7;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
-.card{max-width:480px;background:#121a28;border:1px solid #2a3548;border-radius:16px;padding:28px;text-align:center}
-h1{color:#00b4ff;margin:0 0 12px;font-size:1.6rem}
-p{color:#9aa8bc;line-height:1.5}
-a{color:#00ff9d}
-code{background:#1a2435;padding:2px 6px;border-radius:6px;font-size:.85rem}
-</style>
+<style>body{margin:0;background:#0a0e17;color:#e8eef7;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.box{text-align:center}.spin{width:40px;height:40px;border:3px solid #1a2435;border-top-color:#00b4ff;border-radius:50%;margin:0 auto 12px;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}</style>
 </head>
 <body>
-<div class="card">
-<h1>🏀 BASQUETWORD</h1>
-<p>La versión nueva está lista. El archivo completo pesa ~700&nbsp;KB y hay que subirlo como <code>index.html</code> en este repositorio (reemplazar este archivo).</p>
-<p><strong>Pasos:</strong><br>
-1. Descarga el HTML desde el chat de Grok<br>
-2. En GitHub → Add file → Upload files<br>
-3. Sube el archivo renombrado a <code>index.html</code> y confirma</p>
-<p><a href="https://github.com/fabianpatowrios-gif/basquetword">Repositorio</a></p>
-</div>
+<div class="box"><div class="spin"></div><div id="m">Cargando BASQUETWORD…</div></div>
+<script src="c0.js"></script>
+<script src="c1.js"></script>
+<script src="c2.js"></script>
+<script src="c3.js"></script>
+<script>
+(async()=>{
+const m=document.getElementById('m');
+try{
+const parts=window.__BW_CHUNKS||[];
+if(!parts.length)throw new Error('Faltan datos');
+const b64=parts.join('');
+const bin=atob(b64);
+const bytes=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+if(typeof DecompressionStream==='undefined')throw new Error('Navegador no compatible');
+const ds=new DecompressionStream('gzip');
+const html=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text();
+document.open();document.write(html);document.close();
+}catch(e){m.textContent='Error: '+(e.message||e);console.error(e);}
+})();
+</script>
 </body>
 </html>

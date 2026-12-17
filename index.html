@@ -18,6 +18,14 @@ body{margin:0;background:#0a0e17;color:#e8eef7;font-family:system-ui,sans-serif;
 <script src="chunk2.js"></script>
 <script src="chunk3.js"></script>
 <script src="chunk4.js"></script>
+<script src="chunk5.js"></script>
+<script src="chunk6.js"></script>
+<script src="chunk7.js"></script>
+<script src="chunk8.js"></script>
+<script src="chunk9.js"></script>
+<script src="chunk10.js"></script>
+<script src="chunk11.js"></script>
+<script src="chunk12.js"></script>
 <script>
 (async function(){
   const msg = document.getElementById('msg');
@@ -28,21 +36,13 @@ body{margin:0;background:#0a0e17;color:#e8eef7;font-family:system-ui,sans-serif;
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
-    let html;
-    if (typeof DecompressionStream !== 'undefined') {
-      const ds = new DecompressionStream('gzip');
-      const stream = new Blob([bytes]).stream().pipeThrough(ds);
-      html = await new Response(stream).text();
-    } else {
-      throw new Error('Este navegador no soporta DecompressionStream. Usa Chrome/Edge/Firefox reciente.');
-    }
-    msg.textContent = 'Abriendo…';
-    document.open();
-    document.write(html);
-    document.close();
+    if (typeof DecompressionStream === 'undefined') throw new Error('Usa Chrome/Edge/Firefox reciente');
+    const ds = new DecompressionStream('gzip');
+    const stream = new Blob([bytes]).stream().pipeThrough(ds);
+    const html = await new Response(stream).text();
+    document.open(); document.write(html); document.close();
   } catch (e) {
-    msg.innerHTML = 'Error al cargar: ' + (e && e.message ? e.message : e) +
-      '<br><br><a style="color:#00b4ff" href="https://github.com/fabianpatowrios-gif/basquetword">Ver repositorio</a>';
+    msg.textContent = 'Error: ' + (e.message||e);
     console.error(e);
   }
 })();

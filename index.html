@@ -3,49 +3,25 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>BASQUETWORD · Cargando…</title>
+<title>BASQUETWORD</title>
 <style>
-body{margin:0;background:#0a0e17;color:#e8eef7;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
-.box{text-align:center;padding:24px}
-.spin{width:42px;height:42px;border:3px solid #1a2435;border-top-color:#00b4ff;border-radius:50%;margin:0 auto 14px;animation:s 0.8s linear infinite}
-@keyframes s{to{transform:rotate(360deg)}}
+body{margin:0;background:#0a0e17;color:#e8eef7;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+.card{max-width:480px;background:#121a28;border:1px solid #2a3548;border-radius:16px;padding:28px;text-align:center}
+h1{color:#00b4ff;margin:0 0 12px;font-size:1.6rem}
+p{color:#9aa8bc;line-height:1.5}
+a{color:#00ff9d}
+code{background:#1a2435;padding:2px 6px;border-radius:6px;font-size:.85rem}
 </style>
 </head>
 <body>
-<div class="box"><div class="spin"></div><div id="msg">Cargando BASQUETWORD…</div></div>
-<script src="chunk0.js"></script>
-<script src="chunk1.js"></script>
-<script src="chunk2.js"></script>
-<script src="chunk3.js"></script>
-<script src="chunk4.js"></script>
-<script src="chunk5.js"></script>
-<script src="chunk6.js"></script>
-<script src="chunk7.js"></script>
-<script src="chunk8.js"></script>
-<script src="chunk9.js"></script>
-<script src="chunk10.js"></script>
-<script src="chunk11.js"></script>
-<script src="chunk12.js"></script>
-<script>
-(async function(){
-  const msg = document.getElementById('msg');
-  try {
-    const parts = window.__BW_CHUNKS || [];
-    if(!parts.length) throw new Error('No chunks');
-    const b64 = parts.join('');
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
-    if (typeof DecompressionStream === 'undefined') throw new Error('Usa Chrome/Edge/Firefox reciente');
-    const ds = new DecompressionStream('gzip');
-    const stream = new Blob([bytes]).stream().pipeThrough(ds);
-    const html = await new Response(stream).text();
-    document.open(); document.write(html); document.close();
-  } catch (e) {
-    msg.textContent = 'Error: ' + (e.message||e);
-    console.error(e);
-  }
-})();
-</script>
+<div class="card">
+<h1>🏀 BASQUETWORD</h1>
+<p>La versión nueva está lista. El archivo completo pesa ~700&nbsp;KB y hay que subirlo como <code>index.html</code> en este repositorio (reemplazar este archivo).</p>
+<p><strong>Pasos:</strong><br>
+1. Descarga el HTML desde el chat de Grok<br>
+2. En GitHub → Add file → Upload files<br>
+3. Sube el archivo renombrado a <code>index.html</code> y confirma</p>
+<p><a href="https://github.com/fabianpatowrios-gif/basquetword">Repositorio</a></p>
+</div>
 </body>
 </html>

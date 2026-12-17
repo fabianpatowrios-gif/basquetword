@@ -1,26 +1,18 @@
 # BASQUETWORD
 
-Plataforma interactiva de la NBA.
+Plataforma web interactiva de la NBA.
 
-## Características
+## Qué incluye
+- Clasificaciones, equipos, jugadores, partidos y noticias
+- Minijuegos (Tiro, Triple Contest, Defense, Quiz, ¿Quién soy?)
+- **Court Life** — simulador de vida / carrera de basket
+- Mascota evolutiva **Baskito**
+- Misiones, logros, perfil y comparador
+- Simulador de playoffs (scroll horizontal)
+- Multi-idioma: Español, Valenciano, Català, English, Français, Português
 
-- Clasificaciones, equipos y jugadores (temporada de referencia 2026-27)
-- **NBA Quiz** con teclado 1-4
-- Minijuegos:
-  - Tiro a Canasta (arrastrar o ESPACIO + flechas, sistema de combos)
-  - Triple Contest (teclado ESPACIO)
-  - Defense Challenge (A/D + ESPACIO)
-  - ¿Quién soy?
-- Mascota evolutiva **Baskito** (panda) con animaciones y reacciones
-- Misiones, logros, rankings locales, tema claro/oscuro
+## Uso
+Abre `index.html` en el navegador o usa GitHub Pages.
 
-## Cómo verla
-
-1. Descarga `index.html` (cuando esté subido el archivo completo)
-2. Ábrelo en el navegador (doble clic)
-
-O activa **GitHub Pages** en Settings → Pages → Deploy from branch `main` / root.
-
----
-
-Hecho con ❤️ para fans de la NBA.
+## Autor
+Fabian Patow · 2026
